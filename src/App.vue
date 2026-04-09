@@ -1,87 +1,10 @@
-<script setup>
-import { ref } from 'vue'
-
-// State: Array to store all todos
-const todos = ref([])
-
-// State: Input field value for new todo
-const newTodoText = ref('')
-
-// State: Editing mode
-const editingId = ref(null)
-const editingText = ref('')
-
-// Counter for generating unique IDs
-let nextId = 1
-
-/**
- * Add a new todo to the list
- */
-function addTodo() {
-  if (newTodoText.value.trim() === '') return
-
-  todos.value.push({
-    id: nextId++,
-    text: newTodoText.value,
-    completed: false
-  })
-
-  // Clear input field
-  newTodoText.value = ''
-}
-
-/**
- * Toggle the completed status of a todo
- */
-function toggleTodo(id) {
-  const todo = todos.value.find(t => t.id === id)
-  if (todo) {
-    todo.completed = !todo.completed
-  }
-}
-
-/**
- * Start editing a todo
- */
-function startEdit(todo) {
-  editingId.value = todo.id
-  editingText.value = todo.text
-}
-
-/**
- * Save the edited todo
- */
-function saveEdit(id) {
-  const todo = todos.value.find(t => t.id === id)
-  if (todo && editingText.value.trim() !== '') {
-    todo.text = editingText.value
-  }
-  cancelEdit()
-}
-
-/**
- * Cancel editing
- */
-function cancelEdit() {
-  editingId.value = null
-  editingText.value = ''
-}
-
-/**
- * Delete a todo from the list
- */
-function deleteTodo(id) {
-  todos.value = todos.value.filter(t => t.id !== id)
-}
-</script>
-
 <template>
   <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8 px-4">
     <div class="max-w-2xl mx-auto">
       <!-- Header -->
       <header class="text-center mb-8">
         <h1 class="text-4xl font-bold text-gray-800 mb-2">
-          📝 Vue 3 Todo App
+          📝 {{ title }}
         </h1>
         <p class="text-gray-600">Part 1: Basic Single-File App</p>
       </header>
@@ -205,3 +128,82 @@ function deleteTodo(id) {
     </div>
   </div>
 </template>
+
+<script setup>
+import { ref } from 'vue'
+
+// State: Array to store all todos
+const todos = ref([])
+
+const title = 'Todo App'
+
+// State: Input field value for new todo
+const newTodoText = ref('')
+
+// State: Editing mode
+const editingId = ref(null)
+const editingText = ref('')
+
+// Counter for generating unique IDs
+let nextId = 1
+
+/**
+ * Add a new todo to the list
+ */
+function addTodo() {
+  if (newTodoText.value.trim() === '') return
+
+  todos.value.push({
+    id: nextId++,
+    text: newTodoText.value,
+    completed: false
+  })
+
+  // Clear input field
+  newTodoText.value = ''
+}
+
+/**
+ * Toggle the completed status of a todo
+ */
+function toggleTodo(id) {
+  const todo = todos.value.find(t => t.id === id)
+  if (todo) {
+    todo.completed = !todo.completed
+  }
+}
+
+/**
+ * Start editing a todo
+ */
+function startEdit(todo) {
+  editingId.value = todo.id
+  editingText.value = todo.text
+}
+
+/**
+ * Save the edited todo
+ */
+function saveEdit(id) {
+  const todo = todos.value.find(t => t.id === id)
+  if (todo && editingText.value.trim() !== '') {
+    todo.text = editingText.value
+  }
+  cancelEdit()
+}
+
+/**
+ * Cancel editing
+ */
+function cancelEdit() {
+  editingId.value = null
+  editingText.value = ''
+}
+
+/**
+ * Delete a todo from the list
+ */
+function deleteTodo(id) {
+  todos.value = todos.value.filter(t => t.id !== id)
+}
+</script>
